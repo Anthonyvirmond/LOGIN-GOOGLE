@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login ADTIX</title>
+
+    <style>
+        :root {
+            --bg1: #0A0F2C;
+            --bg2: #0D1A45;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --accent: #5AB3FF;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Efeito minimalista de círculos no fundo */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(90,179,255,0.25), transparent);
+            animation: float 6s ease-in-out infinite alternate;
+        }
+
+        .c1 { width: 300px; height: 300px; top: -80px; left: -80px; }
+        .c2 { width: 250px; height: 250px; bottom: -60px; right: -60px; animation-delay: 2s; }
+
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to   { transform: translateY(25px); }
+        }
+
+        .card {
+            position: relative;
+            background: var(--card-bg);
+            padding: 60px 45px;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-google {
+            background: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.25s ease;
+        }
+
+        .btn-google:hover {
+            background: #f2f2f2;
+            transform: translateY(-2px);
+        }
+
+        .google-icon {
+            width: 22px;
+        }
+
+        /* Linha sutil */
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 30px 0;
+        }
+
+        /* Rodapé discreto */
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            opacity: 0.55;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- círculos do fundo -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+
+    <div class="card">
+
+        <div class="title">Login ADTIX</div>
+
+        <button class="btn-google" onclick="loginGoogle()">
+            <img class="google-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg">
+            Entrar com Google
+        </button>
+
+        <div class="divider"></div>
+
+        <div class="footer">Tecnologia • Segurança • Simplicidade</div>
+    </div>
+
+    <script>
+        function loginGoogle() {
+            const clientId = "SEU_CLIENT_ID_AQUI"; // coloque o seu client_id aqui
+
+            const redirectUri = "https://auth.adtix.com.br/auth/google/callback";
+
+            const url = 
+                "https://accounts.google.com/o/oauth2/v2/auth" +
+                "?client_id=" + clientId +
+                "&redirect_uri=" + encodeURIComponent(redirectUri) +
+                "&response_type=code" +
+                "&scope=openid%20email%20profile" +
+                "&access_type=offline" +
+                "&prompt=consent" +
+                "&state=12345";
+
+            window.location.href = url;
+        }
+    </script>
+
+</body>
+</html>
